@@ -11,3 +11,17 @@ Bu yerda siz:
 
 Botdan to'liq foydalanishni hohlasangiz oldin ro'yhatdan o'ting
 """
+
+reg_name = """
+📚 Ro‘yxatdan o‘tishni boshlaymiz!  
+
+Iltimos, to'liq ismingizni kiriting ✍️  
+Masalan: Azizov Aziz
+"""
+
+reg_phone = """
+Rahmat! 🙌  
+
+Endi telefon raqamingizni yozib qoldiring yoki tugmani bosib ulashing:
+"""
+
