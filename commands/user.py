@@ -6,8 +6,7 @@ from states import Register, FSMContext
 
 
 from checkers import validate_name, validate_phone
-from users_list import get_users, add_user, ch_ids
-from database import query_sql
+from database import query_sql, if_registered, add_user_db
 
 import json
 
@@ -15,21 +14,23 @@ u_router = Router()
 
 @u_router.message(CommandStart())
 async def start_c(m:Message):
-    if m.chat.id in ch_ids():
-        await m.answer(text=start_wreg)
+    if if_registered(m.from_user.id):
+        await m.answer(text=start_wreg, reply_markup=ReplyKeyboardRemove())
     else:
         await m.answer(text=start, reply_markup=reg_kb)
 
 
+
 @u_router.message(F.text == "Ro'yhatdan o'tish")
 async def start_reg(m:Message, state:FSMContext):
-    if m.chat.id in ch_ids():
+    if if_registered(m.from_user.id):
         await m.answer(text="Siz allaqachon ro'yhatdan o'tib bo'lgansiz!")
     else:
         await state.set_state(Register.name)
         await m.delete()
 
         await m.answer(text=reg_name, reply_markup=ReplyKeyboardRemove())
+
 
 
 @u_router.message(Register.name)
@@ -44,12 +45,10 @@ async def get_name(m:Message, state:FSMContext):
     
 
     
-
 @u_router.message(Register.phone)
 async def get_phone(m:Message, state:FSMContext):
     ph = None
     u_name = None
-    users = get_users()
     
     if m.from_user.username:
         u_name = m.from_user.username
@@ -75,18 +74,10 @@ async def get_phone(m:Message, state:FSMContext):
             'chat_id' : m.chat.id,
             'is_admin' : False
         }
-        users.append(user)
-        add_user(users=users)
         
-        query_sql(
-            "INSERT INTO users (name, phone, username, chat_id, is_admin) VALUES (%s, %s, %s, %s, %s)",
-            (user["name"], user["phone"], user["username"], user["chat_id"], user["is_admin"])
-        )
+        add_user_db(user['name'], user['phone'], user['chat_id'], user['username'])
 
         await state.clear()
         await m.answer(text=end_reg, reply_markup=ReplyKeyboardRemove())
-
-    with open('users.json', 'w') as f:
-        json.dump(users, f, indent=4)
 
 

@@ -45,5 +45,59 @@ end_reg = """
 Klassika, zamonaviy adabiyot va bestsellerlar barchasi bir joyda.  
 Boshlash uchun menyudan kerakli bo‘limni tanlang. 🌟
 
+Foydalanishni boshlash uchun /panel yuboring
+
 """
+
+
+
+panel_t = """Bu — sizning qulay boshqaruv panelingiz. Quyida kerakli bo‘limni tanlang:
+
+📚 Menu
+➡️ Turli janrdagi kitoblarni ko‘rib chiqing: klassika, zamonaviy, detektiv va yana ko‘plab to‘plamlar sizni kutmoqda.
+
+🛍 Savat
+➡️ Yoqtirgan kitoblaringizni saqlang va buyurtma berishdan oldin ularni ko‘rib chiqing. Xarid qilish — endi yanada oson!
+
+📞 Bog‘lanish
+➡️ Savollaringiz bormi? Biz bilan tezkor aloqa o‘rnatib, yordam olishingiz mumkin."""
+
+
+user_menu_text = """📚 Yordamchi Menu 
+
+Bu yerda siz uchun eng yaxshi adabiyotlar jamlangan: 
+
+🔎 Qidirish – kerakli kitobni topish uchun  
+🆕 Yangi – eng so‘nggi qo‘shimchalar  
+📚 Barchasi – to‘liq kutubxonamiz  
+💸 Chegirmalar – arzon narxlardagi kitoblar  
+
+O‘zingizga kerakli bo‘limni tanlang va kitoblar olamiga sho‘ng‘ing ✨"""
+
+admin_panel_text = """👋 Salom, Admin!
+
+Boshqaruv paneliga xush kelibsiz! 🚀
+Bu yerda siz qilishingiz mumkin bo‘lgan ishlar:
+
+📦 Tahrirlash:
+🛍 Mahsulotlarni qo‘shish yoki o‘chirish
+✏️ Mahsulotlarni tahrirlash
+
+🛒 Buyurtmalar:
+🧾 Buyurtmalarni ko‘rish va boshqarish
+
+⚙️ Boshqaruv paneli:
+👥 Foydalanuvchilarni kuzatish va boshqarish
+🛠️ Boshqa sozlamalar"""
+
+tahrirlash_text = """✏️ Tahrirlash Paneli ✏️
+
+Bu yerda siz mahsulotlaringizni boshqarishingiz mumkin:
+
+➕ Qo‘shish — yangi mahsulot qo‘shing.
+🖊 Tahrirlash — mavjud mahsulotlarni o‘zgartiring.
+⬅️ Orqaga — oldingi menyuga qayting.
+
+📌 Qulay va tezkor boshqaruv uchun tugmalardan foydalaning! 🚀"""
+
 
