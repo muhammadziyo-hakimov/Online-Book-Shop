@@ -25,3 +25,12 @@ Rahmat! 🙌
 Endi telefon raqamingizni yozib qoldiring yoki tugmani bosib ulashing:
 """
 
+end_reg = """
+👏 Ro‘yxatdan o‘tish yakunlandi!  
+
+📖 Kitoblar sizni kutmoqda...  
+Klassika, zamonaviy adabiyot va bestsellerlar barchasi bir joyda.  
+Boshlash uchun menyudan kerakli bo‘limni tanlang. 🌟
+
+"""
+
