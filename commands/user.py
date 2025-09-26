@@ -3,32 +3,13 @@ from aiogram import Router, F
 from aiogram.filters import Command, CommandStart
 from text_buttons import *
 from states import Register, FSMContext
-from checkers import validate_name, validate_phone
 
+
+from checkers import validate_name, validate_phone
+from users_list import get_users, add_user, ch_ids
+from database import query_sql
 
 import json
-
-def get_users():
-    try:
-        with open('users.json', 'r') as f:
-            users = json.load(f)
-    except:
-        users = []
-    
-    return users
-
-def add_user(users):
-    with open('users.json', 'w') as f:
-        json.dump(users, f, indent=4)
-
-def ch_ids():
-    c = []
-    u = get_users()
-
-    for i in u:
-        c.append(i['chat_id'])
-        
-    return c
 
 u_router = Router()
 
@@ -94,9 +75,13 @@ async def get_phone(m:Message, state:FSMContext):
             'chat_id' : m.chat.id,
             'is_admin' : False
         }
-
         users.append(user)
         add_user(users=users)
+        
+        query_sql(
+            "INSERT INTO users (name, phone, username, chat_id, is_admin) VALUES (%s, %s, %s, %s, %s)",
+            (user["name"], user["phone"], user["username"], user["chat_id"], user["is_admin"])
+        )
 
         await state.clear()
         await m.answer(text=end_reg, reply_markup=ReplyKeyboardRemove())
