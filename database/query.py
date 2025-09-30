@@ -41,7 +41,45 @@ def if_admin(chat_id):
     except:
         return None   
     
+def search_book(data, find):
+    try:
+        with get_connect() as db:
+            db.autocommit=True
+            with db.cursor() as dbc:
+            
+                dbc.execute("select * from books where %s ilike %%s%", (data, find))
 
+                return dbc.fetchall()
+    except:
+        return None  
+
+def get_orders(chat_id):
+    try:
+        with get_connect() as db:
+            db.autocommit=True
+            with db.cursor() as dbc:
+            
+                dbc.execute("""select b.name, b.author, b.genre, b.description, b.image, o.price, 
+                            o.quantity from orders o 
+                            join books b on o.book_id = b.id 
+                            join users u on o.user_id = u.id where u.chat_id = %s""", (chat_id, ))
+
+                return dbc.fetchall()
+    except:
+        return None  
+    
+# def get_quantity(chat_id):
+#     try:
+#         with get_connect() as db:
+#             db.autocommit=True
+#             with db.cursor() as dbc:
+            
+#                 dbc.execute("""select o.quantity from orders o join users u on o.user_id = u.id where u.chat_id = %s""", (chat_id, ))
+
+#                 return dbc.fetchall()
+#     except:
+#         return None  
+    
 
 
 

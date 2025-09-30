@@ -22,6 +22,8 @@ Bu yerda siz:
 ✨ Qulay narxlar va tezkor xizmatdan bahramand bo‘lasiz
 
 🔍 Istalgan kitobni osongina qidiring va tanlang — bilimga yo‘lingiz shu yerdan boshlanadi! 
+
+Foydalanishdan boshlash uchun /panel yuboring.
 """
 
 
@@ -99,5 +101,21 @@ Bu yerda siz mahsulotlaringizni boshqarishingiz mumkin:
 ⬅️ Orqaga — oldingi menyuga qayting.
 
 📌 Qulay va tezkor boshqaruv uchun tugmalardan foydalaning! 🚀"""
+
+izlash_text = """
+• Sarlavha — to‘liq yoki qisman nom bo‘yicha.
+
+• Janr — adabiy janr yoki mavzu.
+
+• Yozuvchi — muallif to‘liq yoki qisman ismi.
+
+Misol so‘rovlar:
+- Sarlavha: Anna Karenina
+- Janr: Detektiv
+- Yozuvchi: Dostoevskiy"""
+
+
+
+
 
 

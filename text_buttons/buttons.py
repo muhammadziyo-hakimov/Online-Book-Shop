@@ -1,4 +1,5 @@
-from aiogram.types import ReplyKeyboardMarkup, ReplyKeyboardRemove, KeyboardButton
+from aiogram.types import ReplyKeyboardMarkup, ReplyKeyboardRemove, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
+
 
 reg_kb = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="Ro'yhatdan o'tish")]
@@ -19,7 +20,7 @@ user_menu_kb = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="🔎 Izlash"), KeyboardButton(text="🌐 Barchasi")],
     [KeyboardButton(text="🏷️ Chegirmalar"), KeyboardButton(text="✨ Yangiliklar")],
     [KeyboardButton(text="⬅️ Ortga")]
-], resize_keyboard=True)
+], resize_keyboard=True, one_time_keyboard=True)
 
 admin_panel_kb = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="📦 Tahrirlash")],
@@ -34,3 +35,12 @@ tahrirlash_kb = ReplyKeyboardMarkup(keyboard=[
 ], resize_keyboard=True)
 
 
+izlash_inb = InlineKeyboardMarkup(inline_keyboard=[
+    [InlineKeyboardButton(text="Sarlavha", callback_data='search_name'), InlineKeyboardButton(text="Janr", callback_data="search_genre")],
+    [InlineKeyboardButton(text="Yozuvchi", callback_data="search_author")],
+    [InlineKeyboardButton(text="⬅️ Ortga", callback_data="search_back")]
+])
+
+izlash_start_kb = ReplyKeyboardMarkup(keyboard=[
+    [KeyboardButton(text="⬅️ Ortga"), KeyboardButton(text="Keyingisi ➡️")]
+], resize_keyboard=True)
