@@ -15,8 +15,10 @@ u_router = Router()
 @u_router.message(CommandStart())
 async def start_c(m:Message):
     if if_registered(m.from_user.id):
+        await m.answer(f'{m.from_user.id}')
         await m.answer(text=start_wreg, reply_markup=ReplyKeyboardRemove())
     else:
+        await m.answer(f'{m.from_user.id}')
         await m.answer(text=start, reply_markup=reg_kb)
 
 

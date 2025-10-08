@@ -28,7 +28,7 @@ admin_panel_kb = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="⚙️ Boshqaruv paneli")]
 ], resize_keyboard=True)
 
-tahrirlash_kb = ReplyKeyboardMarkup(keyboard=[
+tahrirlash_kb =  ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text='➕ Qo‘shish')],
     [KeyboardButton(text='🖊 Tahrirlash')],
     [KeyboardButton(text='⬅️ Ortga')]
@@ -44,3 +44,12 @@ izlash_inb = InlineKeyboardMarkup(inline_keyboard=[
 izlash_start_kb = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="⬅️ Ortga"), KeyboardButton(text="Keyingisi ➡️")]
 ], resize_keyboard=True)
+
+
+def orders_inb(book_id, count): 
+        
+    return InlineKeyboardMarkup(inline_keyboard=[
+    [InlineKeyboardButton(text='➖', callback_data=f'order_sub_{count}_{book_id}'), InlineKeyboardButton(text=f"{count}", callback_data="none"), InlineKeyboardButton(text="➕", callback_data=f"order_add_{count}_{book_id}")],
+    [InlineKeyboardButton(text="🗑 O‘chirish", callback_data=f'order_delete_{book_id}'), InlineKeyboardButton(text="✅ Saqlash", callback_data=f'order_save_{count}_{book_id}')]
+    ])
+    
