@@ -77,6 +77,7 @@ async def izlash_c(m:Message,  state:FSMContext):
 @u_router.callback_query(F.data.startswith("cancel_books"))
 async def back_search(c: CallbackQuery):
     if if_registered(c.from_user.id):
+        await c.message.edit_reply_markup(reply_markup=None)
         await c.message.answer("🔎 Qidirish uchun mezonni tanlang: ", reply_markup=ReplyKeyboardRemove())
 
         await c.message.answer( text=izlash_text, reply_markup=izlash_inb)
