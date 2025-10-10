@@ -74,31 +74,39 @@ async def izlash_c(m:Message,  state:FSMContext):
     else:
         await m.answer(f"{m.text} nomli {s_data.get('s_by').capitalize()} mavjud emas")
     
-    
+@u_router.callback_query(F.data.startswith("cancel_books"))
+async def back_search(c: CallbackQuery):
+    if if_registered(c.from_user.id):
+        await c.message.answer("🔎 Qidirish uchun mezonni tanlang: ", reply_markup=ReplyKeyboardRemove())
+
+        await c.message.answer( text=izlash_text, reply_markup=izlash_inb)
+    else:
+        await c.message.answer("Ishlatishdan avval ro'yhatdan o'ting: ", reply_markup=reg_kb)
+
 
 
 @u_router.callback_query(F.data.startswith("next"))
-async def next_page_book(call: CallbackQuery):
-    s_name = call.data.split("_")[1]
-    text = call.data.split("_")[2]
-    page = int(call.data.split("_")[-1])
+async def next_page_book(c: CallbackQuery):
+    s_name = c.data.split("_")[1]
+    text = c.data.split("_")[2]
+    page = int(c.data.split("_")[-1])
 
     data = get_books_list(s_name, text, page=page)
 
-    await call.message.edit_text(text=data[0])
-    await call.message.edit_reply_markup(reply_markup=data[1])
+    await c.message.edit_text(text=data[0])
+    await c.message.edit_reply_markup(reply_markup=data[1])
 
 
 @u_router.callback_query(F.data.startswith("back"))
-async def back_page_book(call: CallbackQuery):
-    s_name = call.data.split("_")[1]
-    text = call.data.split("_")[2]
-    page = int(call.data.split("_")[-1])
+async def back_page_book(c: CallbackQuery):
+    s_name = c.data.split("_")[1]
+    text = c.data.split("_")[2]
+    page = int(c.data.split("_")[-1])
 
     data = get_books_list(s_name, text, page=page)
 
-    await call.message.edit_text(text=data[0])
-    await call.message.edit_reply_markup(reply_markup=data[1])
+    await c.message.edit_text(text=data[0])
+    await c.message.edit_reply_markup(reply_markup=data[1])
 
 @u_router.message(F.text  == "🛍 Savat")
 async def panel_menu(m:Message):
