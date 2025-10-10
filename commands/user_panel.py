@@ -3,6 +3,8 @@ from aiogram.types import FSInputFile, CallbackQuery
 from database import search_book, get_orders, del_book_order, get_order_quantity, upd_order_quantity, save_order_next
 from states import Search
 
+from checkers import get_books_list
+
 @u_router.message(Command('panel'))
 async def panel_c(m:Message):
     if if_registered(m.from_user.id):
@@ -63,20 +65,41 @@ async def izlash_c(m:Message,  state:FSMContext):
     await state.update_data(text=m.text)
 
     s_data = await state.get_data()
-    books = search_book(s_data.get('s_by'), s_data.get('text'))
+    books = get_books_list(s_data.get('s_by'), s_data.get('text'))
     await state.clear()
 
-    if books:
-        pass
-    else:
-        if s_data.get('s_by') == 'name':
-            await m.answer(f"'{m.text}' nomli sarlavha topilmadi")
-        elif s_data.get('s_by') == 'genre':
-            await m.answer(f"'{m.text}' nomli janr topilmadi")
-        elif s_data.get('s_by') == 'author':
-            await m.answer(f"'{m.text}' nomli muallif topilmadi")
 
+    if books:
+        await m.answer(text=books[0], reply_markup=books[1])
+    else:
+        await m.answer(f"{m.text} nomli {s_data.get('s_by').capitalize()} mavjud emas")
     
+    
+
+
+@u_router.callback_query(F.data.startswith("next"))
+async def next_page_book(call: CallbackQuery):
+    s_name = call.data.split("_")[1]
+    text = call.data.split("_")[2]
+    page = int(call.data.split("_")[-1])
+
+    data = get_books_list(s_name, text, page=page)
+
+    await call.message.edit_text(text=data[0])
+    await call.message.edit_reply_markup(reply_markup=data[1])
+
+
+@u_router.callback_query(F.data.startswith("back"))
+async def back_page_book(call: CallbackQuery):
+    s_name = call.data.split("_")[1]
+    text = call.data.split("_")[2]
+    page = int(call.data.split("_")[-1])
+
+    data = get_books_list(s_name, text, page=page)
+
+    await call.message.edit_text(text=data[0])
+    await call.message.edit_reply_markup(reply_markup=data[1])
+
 @u_router.message(F.text  == "🛍 Savat")
 async def panel_menu(m:Message):
     if if_registered(m.from_user.id):
@@ -84,7 +107,10 @@ async def panel_menu(m:Message):
         if data:
             await m.answer("Sizning Savatingiz: ", reply_markup=izlash_start_kb)
             for i in data:
-                ph = FSInputFile(i[5])
+                if i[5]:
+                    ph = FSInputFile(i[5])
+                else:
+                    ph = FSInputFile(path="media/img_not_found.jpg")
                 if i[3]:
                     janr = i[3]
                 else: 
@@ -146,7 +172,6 @@ async def add_order_count(c:CallbackQuery):
             await c.message.edit_reply_markup(reply_markup=orders_inb(b_id, get_order_quantity(b_id)[0]))
             
 
-
 @u_router.callback_query(F.data.startswith("order_delete"))
 async def delete_order_book(c:CallbackQuery):
     b_id = c.data.split("_")[-1]
@@ -161,6 +186,11 @@ async def save_order_status(c:CallbackQuery):
     save_order_next(b_id)
     await c.message.edit_reply_markup(reply_markup=None)
     await c.answer("Saqlandi!")
+
+
+
+
+
 
 
 

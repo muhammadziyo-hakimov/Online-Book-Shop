@@ -114,8 +114,20 @@ Misol so‘rovlar:
 - Janr: Detektiv
 - Yozuvchi: Dostoevskiy"""
 
+NUM_PEG = 10 
 
+def numeration_text(data, page: int, total_page: int) -> str:
+    st = (page - 1) * NUM_PEG
+    end = st + NUM_PEG
+    books_page = data[st:end]
 
+    if not books_page:
+        return "📚 Hech qanday natija topilmadi."
+
+    text = f"📖 Natijalar — {page}/{total_page}\n\n"
+    for idx, book in enumerate(books_page, start==st + 1):
+        text += f"{idx+1}. {book[1]}\n"
+    return text
 
 
 

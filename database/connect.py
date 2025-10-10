@@ -1,17 +1,6 @@
-from psycopg2 import connect
-from environs import Env
-
-env = Env()
-env.read_env()
+import sqlite3
 
 def get_connect():
-
-    return connect(
-        database = env.str("DATABASE"),
-        user = env.str('USER'),
-        port = env.str('PORT'),
-        password = env.str('PASSWORD'),
-        host = env.str("HOST")
-    )
+    return sqlite3.connect("database.db")
 
 

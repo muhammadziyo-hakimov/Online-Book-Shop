@@ -1,9 +1,12 @@
 from aiogram import Bot, Dispatcher
 from database import *
 from commands import *
-
+from environs import Env
 import logging
 import asyncio
+
+env = Env()
+env.read_env()
 
 dp = Dispatcher()
 

@@ -53,3 +53,66 @@ def orders_inb(book_id, count):
     [InlineKeyboardButton(text="🗑 O‘chirish", callback_data=f'order_delete_{book_id}'), InlineKeyboardButton(text="✅ Saqlash", callback_data=f'order_save_{count}_{book_id}')]
     ])
     
+
+
+
+
+PEG_NEXT = 10
+
+
+def book_list_numeration(data, page: int, total_page: int,search_name,text):
+    
+    start = (page - 1) * PEG_NEXT
+    end = start + PEG_NEXT
+    books_page = data[start:end]
+
+    inline_b = []
+
+    top_in = []
+    low_in = []
+    for idx, book in enumerate(books_page, start=start + 1):
+        if idx <= (page - 1) * PEG_NEXT+5:
+            top_in.append(
+            InlineKeyboardButton(
+                text=f"{idx}",
+                callback_data=f"book_id_{book[0]}"
+            )
+        )
+        else:
+            low_in.append(
+                InlineKeyboardButton(
+                    text=f"{idx}",
+                    callback_data=f"book_id_{book[0]}"
+                )
+            
+
+            )
+
+    inline_b.append(top_in)
+
+    if low_in:
+        inline_b.append(low_in)
+
+
+    nav_buttons = []
+
+    if page > 1:
+        nav_buttons.append(
+            InlineKeyboardButton(text =f"⏪ Oldingi", callback_data=f"back_{search_name}_{text}_{page-1}")
+        )
+
+    nav_buttons.append(
+        InlineKeyboardButton(text =f"{page}/{total_page}", callback_data="page_info")
+    )
+
+    if page < total_page:
+        nav_buttons.append(
+            InlineKeyboardButton(text =f"Keyingi ⏭️", callback_data=f"next_{search_name}_{text}_{page+1}")
+        )
+
+    inline_b.append(nav_buttons)
+    inline_b.append([
+        InlineKeyboardButton(text="↩️ Ortga",callback_data="cancel_books"),
+        InlineKeyboardButton(text="📤 Yuborish",callback_data="send_books")])
+
+    return InlineKeyboardMarkup(inline_keyboard=inline_b)
