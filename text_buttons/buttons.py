@@ -31,7 +31,7 @@ admin_panel_kb = ReplyKeyboardMarkup(keyboard=[
 tahrirlash_kb =  ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text='➕ Qo‘shish')],
     [KeyboardButton(text='🖊 Tahrirlash')],
-    [KeyboardButton(text='⬅️ Ortga')]
+    [KeyboardButton(text='🔙 Ortga')]
 ], resize_keyboard=True)
 
 
