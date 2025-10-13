@@ -158,3 +158,76 @@ def save_order_next(book_id):
             db.commit()
     except Exception as e:
         print("save_order_next error:", e)
+
+
+
+def get_checked_quantity(book_id, user_id):
+    try:
+        with get_connect() as db:
+            cur = db.cursor()
+            cur.execute("SELECT quantity FROM checked_books WHERE book_id = ? and user_id = ?", (book_id, user_id))
+            return cur.fetchone()
+    except Exception as e:
+        print("get_order_quantity error:", e)
+
+
+def get_cheked_books(chat_id):
+    try:
+        with get_connect() as db:
+            cur = db.cursor()
+            cur.execute("""
+                SELECT b.id, b.name, b.author, b.genre, b.description, b.image, c.quantity
+                FROM checked_books c
+                JOIN books b ON o.book_id = b.id
+                JOIN users u ON o.user_id = u.id
+                WHERE u.chat_id = ?
+            """, (chat_id,))
+            return cur.fetchall()
+    except Exception as e:
+        print("get_checked_books error:", e)
+        return None
+
+
+def upd_checked_quantity(count, book_id):
+    try:
+        with get_connect() as db:
+            cur = db.cursor()
+            cur.execute("UPDATE checked_books SET quantity = ? WHERE book_id = ?", (count, book_id))
+            db.commit()
+    except Exception as e:
+        print("upd_checked_quantity error:", e)
+
+
+def save_checked_order(book_id, user_id, price):
+    try:
+        with get_connect() as db:
+            cur = db.cursor()
+            cur.execute("""
+                INSERT INTO orders(book_id, user_id, price) VAUES(?, ?, ?)
+            """, (book_id, user_id, price, book_id, user_id))
+            db.commit()
+    except Exception as e:
+        print("save_checked_order error:", e)
+
+def del_ch_books(user_id):
+    try:
+        with get_connect() as db:
+            cur = db.cursor()
+            cur.execute("""
+                Delete from checked_books where user_id = ?
+            """, (user_id, ))
+            db.commit()
+    except Exception as e:
+        print("del_ch_books error:", e)
+
+
+def save_checked_book(book_id, user_id):
+    try:
+        with get_connect() as db:
+            cur = db.cursor()
+            cur.executescript("""
+                INSERT INTO checked_books(book_id, user_id) VAUES(?, ?)
+            """, (book_id, user_id))
+            db.commit()
+    except Exception as e:
+        print("save_checked_order error:", e)

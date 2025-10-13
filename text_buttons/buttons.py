@@ -116,3 +116,26 @@ def book_list_numeration(data, page: int, total_page: int,search_name,text):
         InlineKeyboardButton(text="📤 Yuborish",callback_data="send_books")])
 
     return InlineKeyboardMarkup(inline_keyboard=inline_b)
+
+
+
+
+
+def add_sub_ch_books(book_id,count):
+
+    buttons = InlineKeyboardMarkup(
+        inline_keyboard=[
+           [
+                InlineKeyboardButton(text="➖",callback_data=f"minus_{count}_{book_id}"),
+                InlineKeyboardButton(text = f"{count}",callback_data="values"),
+                InlineKeyboardButton(text="➕",callback_data=f"plus_{count}_{book_id}")
+                ],
+            [
+                InlineKeyboardButton(text="🗑️ Cancel", callback_data=f"delete_{book_id}"),
+                InlineKeyboardButton(text="🛒 Saqlash",callback_data=f"save_{count}_{book_id}")
+
+            ]
+        ]
+    )
+
+    return buttons

@@ -3,6 +3,7 @@ from aiogram.types import FSInputFile, CallbackQuery
 from database import search_book, get_orders, del_book_order, get_order_quantity, upd_order_quantity, save_order_next
 from states import Search
 
+from database import get_checked_quantity, upd_checked_quantity, get_cheked_books, save_checked_order, save_checked_book, del_ch_books
 from checkers import get_books_list
 
 @u_router.message(Command('panel'))
@@ -109,6 +110,43 @@ async def back_page_book(c: CallbackQuery):
     await c.message.edit_text(text=data[0])
     await c.message.edit_reply_markup(reply_markup=data[1])
 
+
+@u_router.callback_query(F.data.startswith("book_id"))
+async def save_checked_book(c: CallbackQuery):
+    book_id = c.data.split("_")[-1]
+    user_id = c.from_user.id
+    
+    save_checked_book(book_id, user_id)
+    await c.answer('Tanlandi!')
+
+
+@u_router.callback_query(F.data.startswith("send_books"))
+async def send_checked_books(c:CallbackQuery):
+    data = get_cheked_books(c.from_user.id)
+    if data:
+        for i in data:
+            if i[-2]:
+                photo = FSInputFile(path=i[-2])
+            else:
+                photo = FSInputFile(path="media/img_not_found.jph")
+            await c.message.answer_photo(photo=photo, caption=f"•Nomi: {i[1]}\n•Yozuvchi: {i[2]}\n•Janri: {i[3]}", reply_markup=add_sub_ch_books(i[0], i[-1]))
+    else:
+        await c.message.answer("Siz kitob tanlamadingiz!")
+
+    del_ch_books(c.from_user.id)
+
+
+
+
+
+
+
+
+
+
+
+
+
 @u_router.message(F.text  == "🛍 Savat")
 async def panel_menu(m:Message):
     if if_registered(m.from_user.id):
@@ -195,6 +233,7 @@ async def save_order_status(c:CallbackQuery):
     save_order_next(b_id)
     await c.message.edit_reply_markup(reply_markup=None)
     await c.answer("Saqlandi!")
+
 
 
 
